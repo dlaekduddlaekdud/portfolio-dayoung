@@ -281,7 +281,7 @@
   <div class="project-intro">
   <h3>구매·월 마감 관리 시스템</h3>
   <div class="desc">부분입고·분할송장부터 월 마감·사후 정정까지 구현한 구매 업무 백엔드</div>
-  <div class="meta"><b>2026.08-2026.09</b> · 개인 프로젝트 · 도메인 설계 · API · DB · 테스트 · CI</div>
+  <div class="meta"><b>2026.08-2026.09</b> · 12월 성능 개선 · 개인 프로젝트 · 도메인 설계 · API · DB · 테스트 · CI</div>
   <span class="stack-tag">Java 21 · Spring Boot 4.1 · Spring Security · JPA · MySQL 8.4 · Flyway · Testcontainers · GitHub Actions</span>
   <div class="link">GitHub <a href="https://github.com/dlaekduddlaekdud/procurement-system">dlaekduddlaekdud/procurement-system</a></div>
   </div>
@@ -297,7 +297,8 @@
   <ul>
     <li>등록 시 마감 확인이 배타 잠금을 걸어 교착이 생기는 구조 → 공유 잠금 읽기로 분리, 동시 입고 테스트로 확인</li>
     <li>기간 행 등록을 별도 트랜잭션으로 나눠 재실행 시 LockTimeoutException → 같은 트랜잭션으로 되돌려 해결</li>
-    <li>Testcontainers MySQL 기반 테스트 139개, 잠금 범위 등 핵심 설계 판단을 ADR 4건으로 기록</li>
+    <li>Testcontainers MySQL 기반 테스트 148개, 잠금 범위 등 핵심 설계 판단을 ADR 5건으로 기록</li>
+    <li>스냅샷 저장을 배치로 바꿔 12개월 마감 합계 37.2초 → 12.6초(66.1% 감소) — 공개 구매 로그를 변환한 원장 515,269건, 로컬 환경, 5회 측정 중앙값</li>
   </ul>
 </div>
 
@@ -305,7 +306,7 @@
   <div class="project-intro">
   <h3>Study Gather v1 → v2</h3>
   <div class="desc">팀 프로젝트의 API 통합 문제를 자동 검증 구조로 개선한 개인 리빌드</div>
-  <div class="meta"><b>v1 2025.10-2025.11</b> · 5인 팀(백엔드 3 · 프론트 2), 백엔드 담당 &nbsp;/&nbsp; <b>v2 2026.08</b> · 1인 리빌드</div>
+  <div class="meta"><b>v1 2025.09-2025.12</b> · 5인 팀(백엔드 3 · 프론트 2), 백엔드 담당 &nbsp;/&nbsp; <b>v2 2026.08-2026.09</b> · 12월 보완 · 1인 리빌드</div>
   <span class="stack-tag">Java 21 · Spring Boot 4.1 · Spring Security · JPA · MySQL 8.4 · Flyway · React · TypeScript</span>
   <div class="link">GitHub <a href="https://github.com/dlaekduddlaekdud/study-gather-v2">dlaekduddlaekdud/study-gather-v2</a> · Live <a href="https://study-gather-v2.ekdud0112.workers.dev">study-gather-v2.ekdud0112.workers.dev</a></div>
   </div>
@@ -320,6 +321,7 @@
   <ul>
     <li>신청 행 → 스터디 행 순서로 비관적 잠금, 매회 승인 신청 1건과 개설자 포함 승인 인원·멤버 수 2명(정원)을 DB에서 확인</li>
     <li>중간 실패를 주입해 여러 테이블이 함께 이전 상태로 돌아오는지 실제 DB에서 확인</li>
+    <li>승인과 취소·수정·마감이 겹칠 때 데이터가 어긋나는 문제를 발견해 행 잠금으로 수정, 동시성 테스트 3개로 확인</li>
   </ul>
 </div>
 

@@ -110,10 +110,14 @@ body { font-family:"Apple SD Gothic Neo",sans-serif; }
 
 /* 본문 크기를 유지하면서 인쇄 가능한 높이에 여유를 둔다. */
 .portfolio-page[data-page="3"],
-.portfolio-page[data-page="7"],
 .portfolio-page[data-page="8"] { --gap:.8; }
-.portfolio-page[data-page="5"] { --gap:.55; }
-.portfolio-page[data-page="5"] .page-content { line-height:1.5; }
+.portfolio-page[data-page="5"],
+.portfolio-page[data-page="7"] { --gap:.55; }
+.portfolio-page[data-page="5"] .page-content,
+.portfolio-page[data-page="7"] .page-content { line-height:1.5; }
+.portfolio-page[data-page="7"] .verification { line-height:1.5; }
+.portfolio-page[data-page="7"] table.data td,
+.portfolio-page[data-page="7"] table.data th { padding:4pt 7pt; }
 .portfolio-page[data-page="5"] table.meta td,
 .portfolio-page[data-page="5"] table.meta th { padding:3pt 0; }
 .portfolio-page[data-page="5"] .lead { margin-bottom:7pt; }
@@ -149,9 +153,9 @@ body { font-family:"Apple SD Gothic Neo",sans-serif; }
   <div class="cards">
     <div class="group-label">I. 업무 데이터의 정합성</div>
     <div class="card main"><div class="title">01 학원 근무·급여 정산 시스템</div><p>시급이 바뀌어도 확정 급여가 변하지 않는 정산 도구</p><p><strong>동일한 조교 23명분 월 정산 약 2시간 → 20분</strong></p><p class="card-meta">1인 개발·업무 적용 · 4월 실제 정산 적용 · <a class="detail-btn" href="#project-1">상세 보기 →</a></p></div>
-    <div class="card main"><div class="title">02 구매·월 마감 관리 시스템</div><p>분할 도착·재실행·사후 정정에 흔들리지 않는 구매 백엔드</p><p><strong>잠금 문제 2건 원인 추적 · MySQL 테스트 139개</strong></p><p class="card-meta">개인 프로젝트 · Java/Spring · <a class="detail-btn" href="#project-2">상세 보기 →</a></p></div>
+    <div class="card main"><div class="title">02 구매·월 마감 관리 시스템</div><p>분할 도착·재실행·사후 정정에 흔들리지 않는 구매 백엔드</p><p><strong>잠금 문제 2건 원인 추적 · MySQL 테스트 148개</strong></p><p class="card-meta">개인 프로젝트 · Java/Spring · <a class="detail-btn" href="#project-2">상세 보기 →</a></p></div>
     <div class="group-label">II. 규칙 위반의 자동 검증</div>
-    <div class="card main"><div class="title">03 Study Gather</div><p>팀 통합 실패를 CI 계약 검증으로 재설계한 1인 리빌드</p><p><strong>동시 승인 20요청 × 20회 · 매회 1건만 성공</strong></p><p class="card-meta">v1 5인 팀 → v2 1인 리빌드 · <a class="detail-btn" href="#project-3">상세 보기 →</a></p></div>
+    <div class="card main"><div class="title">03 Study Gather</div><p>수동으로 맞추던 API 연동을 CI 계약 검증으로 재설계한 1인 리빌드</p><p><strong>동시 승인 20요청 × 20회 · 매회 1건만 성공</strong></p><p class="card-meta">v1 5인 팀 → v2 1인 리빌드 · <a class="detail-btn" href="#project-3">상세 보기 →</a></p></div>
     <div class="card sub"><div class="title">04 연구 데이터 검증 대시보드</div><p>논문 정의와 실측을 교차 확인하는 검증 파이프라인</p><p><strong>자동화 테스트 53개 · 논문 오류 3건 발견·정정</strong></p><p class="card-meta">2인 공동연구 중 평가·검증 담당 · <a class="detail-btn" href="#project-4">상세 보기 →</a></p></div>
   </div>
 </div><footer class="page-footer"><span>임다영 · Backend Developer Portfolio</span><span>1 / 11</span></footer></section><section class="portfolio-page" data-page="2" id="project-1"><div class="page-content"><div class="eyebrow">Project 01 · 대표 프로젝트</div>
@@ -237,14 +241,15 @@ Database     우회된 요청에서도 무결성 보호  — 마지막 방어선
   <h1 class="project-title">구매·월 마감 관리 시스템</h1>
   <div class="lead">발주 한 건이 여러 번 나뉘어 입고·청구되고 마감 후에도 정정이 생기는 구매 업무 → 도착 순서·재실행·사후 정정에도 결과가 흔들리지 않도록 상태와 이력을 설계한 Spring Boot 백엔드</div>
   <div class="summary">
-    <div class="metrics c2">
-      <div class="m"><div class="v">테스트 139개 통과</div><div class="k">실제 MySQL 8.4 기반 · 실패 0</div></div>
+    <div class="metrics c3">
+      <div class="m"><div class="v">테스트 148개 통과</div><div class="k">실제 MySQL 8.4 기반 · 실패 0</div></div>
       <div class="m"><div class="v">잠금 문제 2건 해결</div><div class="k">동시 등록 교착 · 재실행 LockTimeoutException</div></div>
+      <div class="m"><div class="v">월 마감 37.2초 → 12.6초</div><div class="k">공개 구매 로그를 변환한 원장 515,269건 · 로컬 환경 · 12개월 합계</div></div>
     </div>
   </div>
   <table class="meta">
-    <tr><th>기간</th><td>2026.08-2026.09</td></tr>
-    <tr><th>역할</th><td>개인 프로젝트 · 분할 입고·송장, 월 마감, 사후 정정 규칙 → 라인 단위 대사, 상태·실행 이력 분리, 잠금 범위 설계 → 동시 마감·실패·재시도를 실제 MySQL 테스트 139개로 확인</td></tr>
+    <tr><th>기간</th><td>2026.08-2026.09 · 12월 성능 개선</td></tr>
+    <tr><th>역할</th><td>개인 프로젝트 · 분할 입고·송장, 월 마감, 사후 정정 규칙 → 라인 단위 대사, 상태·실행 이력 분리, 잠금 범위 설계 → 동시 마감·실패·재시도를 실제 MySQL 테스트 148개로 확인</td></tr>
     <tr><th>Stack</th><td>Java 21, Spring Boot 4.1.1, Spring Security, JPA, MySQL 8.4, Flyway</td></tr>
     <tr><th>Test / Infra</th><td>JUnit 5, MockMvc, Testcontainers, Docker Compose, GitHub Actions</td></tr>
     <tr><th>GitHub</th><td><a href="https://github.com/dlaekduddlaekdud/procurement-system">github.com/dlaekduddlaekdud/procurement-system</a></td></tr>
@@ -310,6 +315,12 @@ CLOSED PERIOD  Original Ledger → REVERSAL → CORRECTION</pre>
     <p class="verification">닫힌 기간 재실행이 결과를 바꾸지 않고 SKIPPED 실행 이력만 남기는 것을 테스트로 확인했습니다. 기존 기간 행에 마감 요청 두 건이 정확히 겹치는 경우의 교착 가능성은 남은 한계로 ADR에 기록했고, 기간 행이 없을 때 등록과 최초 마감이 겹치는 조합은 테스트하지 않았습니다.</p>
   </div>
 
+  <div class="design">
+    <h3>스냅샷 배치 저장으로 12개월 마감 시간 66.1% 감소 <span class="when">12월 성능 개선</span></h3>
+    <p>12개월 마감 시간의 70.5%가 스냅샷을 한 건씩 저장하는 데 쓰였습니다. 이를 1,000건 단위 배치 저장으로 바꿔 <strong>37.2초 → 12.6초(66.1% 감소)</strong>로 줄였고, 개선 전후 스냅샷 182,739건이 모두 일치함을 확인했습니다.</p>
+    <p class="verification">측정 조건: 공개 구매 로그를 변환한 원장 515,269건, 로컬 환경, 12개월 합계, 5회 측정 중앙값</p>
+  </div>
+
   <h2>규칙을 누가 책임지는가</h2>
   <table class="data">
     <tr><th style="width:34%">도메인 객체</th><th style="width:33%">Controller · Service</th><th>Database</th></tr>
@@ -324,7 +335,7 @@ CLOSED PERIOD  Original Ledger → REVERSAL → CORRECTION</pre>
   <div class="learned"><b>LEARNED</b>업무 단계 사이의 <strong>상태 이동과 실패 시 보존할 기록</strong>이 핵심 — 트랜잭션은 결과를, 이력은 실패를 지키도록 역할을 분리해야 재시도 가능한 시스템이 된다</div>
 </div><footer class="page-footer"><span>임다영 · Backend Developer Portfolio</span><span>7 / 11</span></footer></section><section class="portfolio-page" data-page="8" id="project-3"><div class="page-content"><div class="eyebrow">Project 03 · 대표 프로젝트</div>
   <h1 class="project-title">Study Gather · 스터디 모집 서비스</h1>
-  <div class="lead">5인 팀 프로젝트가 API 필드·검증 규칙·스키마 불일치로 통합을 마치지 못하고 마감 → 규약 위반이 CI와 테스트에서 자동으로 실패하는 구조로 1인 재설계</div>
+  <div class="lead">5인 팀 프로젝트의 마지막 연결 단계에서 API 불일치를 하나씩 수동으로 맞춰 기한 안에 제출 → 규약 위반이 CI와 테스트에서 자동으로 실패하는 구조로 1인 재설계</div>
   <div class="summary">
     <div class="metrics c3">
       <div class="m"><div class="v">동시 승인 20요청 × 20회</div><div class="k">마지막 한 자리 동시 승인 20요청 × 20회, 매회 승인 1건만 성립</div></div>
@@ -333,8 +344,8 @@ CLOSED PERIOD  Original Ledger → REVERSAL → CORRECTION</pre>
     </div>
   </div>
   <table class="meta">
-    <tr><th>v1</th><td>2025.10-2025.11 · 5인 팀(백엔드 3, 프론트 2) · 백엔드 담당 · 규약 불일치로 통합을 마치지 못하고 마감</td></tr>
-    <tr><th>v2</th><td>2026.08 · 1인 리빌드 · 문서로만 공유하던 규약 → OpenAPI 계약 CI, Flyway, 비관적 잠금으로 자동 검증 → 동시 승인 20건 × 20회 매회 1건만 성립</td></tr>
+    <tr><th>v1</th><td>2025.09-2025.12 · 5인 팀(백엔드 3, 프론트 2) · 백엔드 담당 · API 불일치를 수동으로 맞춰 기한 안에 제출</td></tr>
+    <tr><th>v2</th><td>2026.08-2026.09 · 12월 보완 · 1인 리빌드 · 문서로만 공유하던 규약 → OpenAPI 계약 CI, Flyway, 비관적 잠금으로 자동 검증 → 동시 승인 20건 × 20회 매회 1건만 성립</td></tr>
     <tr><th>Stack</th><td>Java 21, Spring Boot 4.1, Spring Security, JPA, MySQL 8.4, Flyway / Front: React, TypeScript, Vitest</td></tr>
     <tr><th>GitHub</th><td><a href="https://github.com/dlaekduddlaekdud/study-gather-v2">github.com/dlaekduddlaekdud/study-gather-v2</a></td></tr>
     <tr><th>Live Demo</th><td><a href="https://study-gather-v2.ekdud0112.workers.dev">study-gather-v2.ekdud0112.workers.dev</a> · 회원가입 없이 목록·상세 조회, 데모 버튼으로 운영자·참여자 기능 체험</td></tr>
@@ -372,6 +383,8 @@ CLOSED PERIOD  Original Ledger → REVERSAL → CORRECTION</pre>
     <p>잔여 정원 1명 상태에서 동시 승인 요청 20개 × 반복 실행 20회를 검증했습니다. 확인 기준은 두 층입니다 — 각 반복마다 <strong>승인 성공 1건 / 정원 초과 실패 19건</strong>이 나오는가, 그리고 트랜잭션 종료 후 DB에서 <strong>승인된 신청 1건, 개설자를 포함한 스터디 승인 인원 2명, 멤버 2명</strong>으로 정원 2명과 맞는가. 응답 결과만 세면 통과했더라도 테이블 간 불일치가 남을 수 있어, 상태 검증을 응답이 아니라 DB 최종 상태에 뒀습니다. 이 테스트는 정합성 검증이며, 처리량이나 응답 지연은 측정하지 않았습니다.</p>
     <div class="chip chip-result">TRANSACTION ROLLBACK</div>
     <p>승인 과정 중 멤버 저장에서 강제로 예외를 발생시킨 뒤, <strong>신청 상태 PENDING · 승인 인원 개설자 1명 · 신청자 Member 없음</strong> 세 가지 최종 상태를 다시 조회해 복원 여부를 확인했습니다. 예외가 던져졌는지가 아니라 <strong>여러 테이블의 상태가 함께 이전으로 돌아갔는지</strong>를 검증 대상으로 삼았습니다.</p>
+    <div class="chip chip-result">RACE CONDITION FIX · 12월 보완</div>
+    <p>승인과 신청 취소가 겹치면 취소된 신청자가 멤버로 등록되고, 스터디 수정·모집 마감과 겹치면 승인 인원이 이전 값으로 되돌아가는 문제를 발견했습니다. 세 경로도 승인과 같은 <strong>행 잠금으로 조회</strong>하도록 고쳤고, 실행 순서를 고정한 테스트 3개가 <strong>수정 전에는 실패하고 수정 후에는 통과</strong>함을 확인했습니다.</p>
   </div>
 
   <div class="learned"><b>LEARNED</b>규칙을 문서에 적는 것보다 <strong>규칙이 깨졌을 때 자동으로 발견되는 지점</strong>을 만드는 것이 중요 — 테스트·CI를 설계 규칙을 강제하는 장치로 사용</div>
